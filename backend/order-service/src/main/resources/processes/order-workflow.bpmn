@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:camunda="http://camunda.org/schema/1.0/bpmn"
+             targetNamespace="io.ordersphere">
+
+  <process id="orderFulfillmentProcess" name="Order Fulfillment" isExecutable="true"
+            camunda:historyTimeToLive="30">
+
+    <startEvent id="start" name="Order Placed"/>
+
+    <!-- Step 1: Payment -->
+    <serviceTask id="paymentTask" name="Process Payment"
+                 camunda:delegateExpression="${paymentDelegate}"
+                 camunda:asyncBefore="true">
+      <extensionElements>
+        <camunda:failedJobRetryTimeCycle>R3/PT10S</camunda:failedJobRetryTimeCycle>
+      </extensionElements>
+    </serviceTask>
+
+    <!-- Payment gateway -->
+    <exclusiveGateway id="paymentGw" name="Payment Result?"/>
+
+    <!-- Step 2: Kitchen (on success) -->
+    <serviceTask id="kitchenTask" name="Kitchen Preparation"
+                 camunda:delegateExpression="${kitchenDelegate}"
+                 camunda:asyncBefore="true">
+      <extensionElements>
+        <camunda:failedJobRetryTimeCycle>R2/PT5S</camunda:failedJobRetryTimeCycle>
+      </extensionElements>
+    </serviceTask>
+
+    <!-- Step 3: Delivery -->
+    <serviceTask id="deliveryTask" name="Delivery Assignment"
+                 camunda:delegateExpression="${deliveryDelegate}"
+                 camunda:asyncBefore="true">
+      <extensionElements>
+        <camunda:failedJobRetryTimeCycle>R3/PT15S</camunda:failedJobRetryTimeCycle>
+      </extensionElements>
+    </serviceTask>
+
+    <!-- Update Order: DELIVERED -->
+    <serviceTask id="updateDelivered" name="Update Status: DELIVERED"
+                 camunda:delegateExpression="${orderStatusUpdateDelegate}">
+      <extensionElements>
+        <camunda:inputOutput>
+          <camunda:inputParameter name="newStatus">DELIVERED</camunda:inputParameter>
+        </camunda:inputOutput>
+      </extensionElements>
+    </serviceTask>
+
+    <!-- Update Order: CANCELLED -->
+    <serviceTask id="updateCancelled" name="Update Status: CANCELLED"
+                 camunda:delegateExpression="${orderStatusUpdateDelegate}">
+      <extensionElements>
+        <camunda:inputOutput>
+          <camunda:inputParameter name="newStatus">CANCELLED</camunda:inputParameter>
+        </camunda:inputOutput>
+      </extensionElements>
+    </serviceTask>
+
+    <endEvent id="endDelivered" name="Order Delivered"/>
+    <endEvent id="endCancelled" name="Order Cancelled"/>
+
+    <!-- Sequence flows -->
+    <sequenceFlow sourceRef="start"         targetRef="paymentTask"/>
+    <sequenceFlow sourceRef="paymentTask"   targetRef="paymentGw"/>
+    <sequenceFlow sourceRef="paymentGw"     targetRef="kitchenTask"   id="successPath">
+      <conditionExpression>${paymentSuccess == true}</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow sourceRef="paymentGw"     targetRef="updateCancelled" id="failPath">
+      <conditionExpression>${paymentSuccess == false}</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow sourceRef="kitchenTask"   targetRef="deliveryTask"/>
+    <sequenceFlow sourceRef="deliveryTask"  targetRef="updateDelivered"/>
+    <sequenceFlow sourceRef="updateDelivered" targetRef="endDelivered"/>
+    <sequenceFlow sourceRef="updateCancelled" targetRef="endCancelled"/>
+
+    <!-- Boundary error event on payment -->
+    <boundaryEvent id="paymentError" attachedToRef="paymentTask" cancelActivity="true">
+      <errorEventDefinition/>
+    </boundaryEvent>
+    <sequenceFlow sourceRef="paymentError" targetRef="updateCancelled"/>
+
+  </process>
+</definitions>

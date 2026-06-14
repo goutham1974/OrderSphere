@@ -1,0 +1,150 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------< io.ordersphere:order-service >--------------------
+[INFO] Building order-service 1.0.0
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spring-boot-maven-plugin:3.2.3:run (default-cli) > test-compile @ order-service >>>
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:resources (default-resources) @ order-service ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.11.0:compile (default-compile) @ order-service ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:testResources (default-testResources) @ order-service ---
+[INFO] skip non existing resourceDirectory D:\Goutham\Projects\TAP-OrderSphere\backend\order-service\src\test\resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.11.0:testCompile (default-testCompile) @ order-service ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] <<< spring-boot-maven-plugin:3.2.3:run (default-cli) < test-compile @ order-service <<<
+[INFO] 
+[INFO] 
+[INFO] --- spring-boot-maven-plugin:3.2.3:run (default-cli) @ order-service ---
+[INFO] Attaching agents: []
+Standard Commons Logging discovery in action with spring-jcl: please remove commons-logging.jar from classpath in order to avoid potential conflicts
+
+ ____                                 _         ____  _       _    __                      
+/ ___| __ _ _ __ ___  _   _ _ __   __| | __ _  |  _ \| | __ _| |_ / _| ___  _ __ _ __ ___  
+| |   / _` | '_ ` _ \| | | | '_ \ / _` |/ _` | | |_) | |/ _` | __| |_ / _ \| '__| '_ ` _ \ 
+| |__| (_| | | | | | | |_| | | | | (_| | (_| | |  __/| | (_| | |_|  _| (_) | |  | | | | | |
+\____/\__,_|_| |_| |_|\__,_|_| |_|\__,_|\__,_| |_|   |_|\__,_|\__|_|  \___/|_|  |_| |_| |_|
+
+  Spring-Boot:  (v3.2.3)
+  Camunda Platform: (v7.20.0)
+  Camunda Platform Spring Boot Starter: (v7.20.0)
+
+2026-06-10 14:29:33.513 [main] INFO  i.o.order.OrderServiceApplication - Starting OrderServiceApplication using Java 21.0.8 with PID 12296 (D:\Goutham\Projects\TAP-OrderSphere\backend\order-service\target\classes started by gouth in D:\Goutham\Projects\TAP-OrderSphere\backend\order-service)
+2026-06-10 14:29:33.515 [main] INFO  i.o.order.OrderServiceApplication - No active profile set, falling back to 1 default profile: "default"
+2026-06-10 14:29:34.150 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-06-10 14:29:34.202 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 46 ms. Found 2 JPA repository interfaces.
+2026-06-10 14:29:34.713 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-06-10 14:29:34.725 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-06-10 14:29:34.725 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.19]
+2026-06-10 14:29:34.789 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-06-10 14:29:34.790 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1229 ms
+Standard Commons Logging discovery in action with spring-jcl: please remove commons-logging.jar from classpath in order to avoid potential conflicts
+2026-06-10 14:29:34.950 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-06-10 14:29:35.122 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:orderspheredb user=SA
+2026-06-10 14:29:35.124 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-06-10 14:29:35.177 [main] INFO  o.f.c.i.license.VersionPrinter - Flyway Community Edition 9.22.3 by Redgate
+2026-06-10 14:29:35.178 [main] INFO  o.f.c.i.license.VersionPrinter - See release notes here: https://rd.gt/416ObMi
+2026-06-10 14:29:35.178 [main] INFO  o.f.c.i.license.VersionPrinter - 
+2026-06-10 14:29:35.208 [main] INFO  org.flywaydb.core.FlywayExecutor - Database: jdbc:h2:mem:orderspheredb (H2 2.2)
+2026-06-10 14:29:35.216 [main] WARN  o.f.c.i.database.base.Database - Flyway upgrade recommended: H2 2.2.224 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.220.
+2026-06-10 14:29:35.231 [main] INFO  o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+2026-06-10 14:29:35.233 [main] INFO  o.f.core.internal.command.DbValidate - Successfully validated 0 migrations (execution time 00:00.007s)
+2026-06-10 14:29:35.233 [main] WARN  o.f.core.internal.command.DbValidate - No migrations found. Are your locations set up correctly?
+2026-06-10 14:29:35.241 [main] INFO  o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-06-10 14:29:35.268 [main] INFO  o.f.core.internal.command.DbMigrate - Current version of schema "PUBLIC": << Empty Schema >>
+2026-06-10 14:29:35.274 [main] INFO  o.f.core.internal.command.DbMigrate - Schema "PUBLIC" is up to date. No migration necessary.
+2026-06-10 14:29:35.342 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-06-10 14:29:35.384 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.4.4.Final
+2026-06-10 14:29:35.409 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-06-10 14:29:35.566 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-06-10 14:29:35.606 [main] WARN  org.hibernate.orm.deprecation - HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-06-10 14:29:36.435 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-06-10 14:29:36.468 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-06-10 14:29:36.722 [main] INFO  o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-06-10 14:29:37.146 [main] INFO  o.a.activemq.artemis.core.server - AMQ221000: live Message Broker is starting with configuration Broker Configuration (clustered=false,journalDirectory=C:\Users\gouth\AppData\Local\Temp\artemis-data/journal,bindingsDirectory=data/bindings,largeMessagesDirectory=data/largemessages,pagingDirectory=data/paging)
+2026-06-10 14:29:37.153 [main] INFO  o.a.activemq.artemis.core.server - AMQ221045: libaio is not available, switching the configuration into NIO
+2026-06-10 14:29:37.185 [main] INFO  o.a.activemq.artemis.core.server - AMQ221057: Global Max Size is being adjusted to 1/2 of the JVM max size (-Xmx). being defined as 2101346304
+2026-06-10 14:29:37.204 [main] INFO  o.a.activemq.artemis.core.server - AMQ221043: Protocol module found: [artemis-server]. Adding protocol support for: CORE
+2026-06-10 14:29:37.245 [main] INFO  org.apache.activemq.audit.base - AMQ601138: User anonymous@unknown is getting notification info on target resource: null
+2026-06-10 14:29:37.246 [main] INFO  org.apache.activemq.audit.base - AMQ601019: User anonymous@unknown is getting mbean info on target resource: org.apache.activemq.artemis.core.management.impl.ActiveMQServerControlImpl@575a6540
+2026-06-10 14:29:37.246 [main] INFO  org.apache.activemq.audit.base - AMQ601138: User anonymous@unknown is getting notification info on target resource: ActiveMQServerImpl::name=localhost
+2026-06-10 14:29:37.256 [main] INFO  o.a.activemq.artemis.core.server - AMQ224092: Despite disabled persistence, page files will be persisted.
+2026-06-10 14:29:37.263 [main] INFO  o.a.activemq.artemis.core.server - AMQ221080: Deploying address DLQ supporting [ANYCAST]
+2026-06-10 14:29:37.267 [main] INFO  org.apache.activemq.audit.base - AMQ601019: User anonymous@unknown is getting mbean info on target resource: org.apache.activemq.artemis.core.management.impl.AddressControlImpl@749054a3
+2026-06-10 14:29:37.269 [main] INFO  o.a.activemq.artemis.core.server - AMQ221003: Deploying ANYCAST queue DLQ on address DLQ
+2026-06-10 14:29:37.348 [main] INFO  org.apache.activemq.audit.base - AMQ601019: User anonymous@unknown is getting mbean info on target resource: org.apache.activemq.artemis.core.management.impl.QueueControlImpl@37905236
+2026-06-10 14:29:37.349 [main] INFO  o.a.activemq.artemis.core.server - AMQ221080: Deploying address ExpiryQueue supporting [ANYCAST]
+2026-06-10 14:29:37.349 [main] INFO  org.apache.activemq.audit.base - AMQ601019: User anonymous@unknown is getting mbean info on target resource: org.apache.activemq.artemis.core.management.impl.AddressControlImpl@4fdb338e
+2026-06-10 14:29:37.349 [main] INFO  o.a.activemq.artemis.core.server - AMQ221003: Deploying ANYCAST queue ExpiryQueue on address ExpiryQueue
+2026-06-10 14:29:37.349 [main] INFO  org.apache.activemq.audit.base - AMQ601019: User anonymous@unknown is getting mbean info on target resource: org.apache.activemq.artemis.core.management.impl.QueueControlImpl@2de22e7
+2026-06-10 14:29:37.353 [main] INFO  org.apache.activemq.audit.base - AMQ601019: User anonymous@unknown is getting mbean info on target resource: org.apache.activemq.artemis.core.management.impl.AddressControlImpl@6e1ac80e
+2026-06-10 14:29:37.395 [main] INFO  org.apache.activemq.audit.base - AMQ601019: User anonymous@unknown is getting mbean info on target resource: org.apache.activemq.artemis.core.management.impl.AcceptorControlImpl@3237522b
+2026-06-10 14:29:37.401 [main] INFO  o.a.activemq.artemis.core.server - AMQ221007: Server is now live
+2026-06-10 14:29:37.401 [main] INFO  o.a.activemq.artemis.core.server - AMQ221001: Apache ActiveMQ Artemis Message Broker version 2.31.2 [localhost, nodeID=b5236684-64aa-11f1-987d-849e564c74f1] 
+Standard Commons Logging discovery in action with spring-jcl: please remove commons-logging.jar from classpath in order to avoid potential conflicts
+2026-06-10 14:29:40.525 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-06-10 14:29:40.996 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path ''
+2026-06-10 14:29:41.017 [main] INFO  org.apache.activemq.audit.resource - AMQ601767: CORE connection b77063c9-64aa-11f1-987d-849e564c74f1 for user unknown@invm:0 created
+2026-06-10 14:29:41.100 [Thread-0 (ActiveMQ-server-org.apache.activemq.artemis.core.server.impl.ActiveMQServerImpl$6@57fd3b57)] INFO  org.apache.activemq.audit.base - AMQ601267: User anonymous@invm:0 is creating a core session on target resource ActiveMQServerImpl::name=localhost with parameters: [b77f30dc-64aa-11f1-987d-849e564c74f1, null, ****, 102400, RemotingConnectionImpl [ID=b77063c9-64aa-11f1-987d-849e564c74f1, clientID=null, nodeID=b5236684-64aa-11f1-987d-849e564c74f1, transportConnection=InVMConnection [serverID=0, id=b77063c9-64aa-11f1-987d-849e564c74f1]], false, false, false, false, null, org.apache.activemq.artemis.core.protocol.core.impl.CoreSessionCallback@7d85cb7e, true, {}]
+2026-06-10 14:29:41.137 [Thread-0 (ActiveMQ-server-org.apache.activemq.artemis.core.server.impl.ActiveMQServerImpl$6@57fd3b57)] INFO  org.apache.activemq.audit.base - AMQ601267: User anonymous@invm:0 is creating a core session on target resource ActiveMQServerImpl::name=localhost with parameters: [b785244d-64aa-11f1-987d-849e564c74f1, null, ****, 102400, RemotingConnectionImpl [ID=b77063c9-64aa-11f1-987d-849e564c74f1, clientID=null, nodeID=b5236684-64aa-11f1-987d-849e564c74f1, transportConnection=InVMConnection [serverID=0, id=b77063c9-64aa-11f1-987d-849e564c74f1]], true, true, false, false, null, org.apache.activemq.artemis.core.protocol.core.impl.CoreSessionCallback@9a69142, true, {}]
+2026-06-10 14:29:41.177 [Thread-0 (ActiveMQ-server-org.apache.activemq.artemis.core.server.impl.ActiveMQServerImpl$6@57fd3b57)] INFO  org.apache.activemq.audit.resource - AMQ601065: User anonymous@invm:0 is creating a queue on target resource: ServerSessionImpl() with parameters: [QueueConfiguration [id=null, name=order.created, address=order.created, routingType=ANYCAST, filterString=null, durable=true, user=null, maxConsumers=-1, exclusive=null, groupRebalance=null, groupRebalancePauseDispatch=null, groupBuckets=null, groupFirstKey=null, lastValue=null, lastValueKey=null, nonDestructive=null, purgeOnNoConsumers=false, enabled=null, consumersBeforeDispatch=null, delayBeforeDispatch=null, consumerPriority=null, autoDelete=null, autoDeleteDelay=null, autoDeleteMessageCount=null, ringSize=null, configurationManaged=null, temporary=false, autoCreateAddress=null, internal=null, transient=null, autoCreated=true, fqqn=null]]
+2026-06-10 14:29:41.177 [Thread-0 (ActiveMQ-server-org.apache.activemq.artemis.core.server.impl.ActiveMQServerImpl$6@57fd3b57)] INFO  org.apache.activemq.audit.base - AMQ601019: User anonymous@invm:0 is getting mbean info on target resource: org.apache.activemq.artemis.core.management.impl.AddressControlImpl@5e2ee27
+2026-06-10 14:29:41.177 [Thread-0 (ActiveMQ-server-org.apache.activemq.artemis.core.server.impl.ActiveMQServerImpl$6@57fd3b57)] INFO  org.apache.activemq.audit.base - AMQ601019: User anonymous@invm:0 is getting mbean info on target resource: org.apache.activemq.artemis.core.management.impl.QueueControlImpl@6ce221b6
+2026-06-10 14:29:41.177 [Thread-0 (ActiveMQ-server-org.apache.activemq.artemis.core.server.impl.ActiveMQServerImpl$6@57fd3b57)] INFO  org.apache.activemq.audit.base - AMQ601265: User anonymous@invm:0 is creating a core consumer on target resource ServerSessionImpl() with parameters: [0, order.created, null, 0, false, true, null]
+2026-06-10 14:29:41.209 [main] INFO  i.o.order.OrderServiceApplication - Started OrderServiceApplication in 8.061 seconds (process running for 8.407)
+2026-06-10 14:29:41.368 [main] INFO  i.o.order.config.DataInitializer - Admin user created with default credentials: admin / admin123
+2026-06-10 14:30:05.193 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-06-10 14:30:05.193 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-06-10 14:30:05.193 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 0 ms
+2026-06-10 14:31:06.812 [http-nio-8080-exec-5] INFO  i.o.order.service.OrderService - [OrderService] Order #1 - Placed. Status: PLACED
+2026-06-10 14:31:06.812 [http-nio-8080-exec-5] INFO  i.o.o.messaging.OrderEventPublisher - [OrderService] Order #1 - Publishing event to 'order.created' queue
+2026-06-10 14:31:06.821 [Thread-1 (ActiveMQ-server-org.apache.activemq.artemis.core.server.impl.ActiveMQServerImpl$6@57fd3b57)] INFO  org.apache.activemq.audit.base - AMQ601267: User anonymous@invm:0 is creating a core session on target resource ActiveMQServerImpl::name=localhost with parameters: [ea977b8f-64aa-11f1-987d-849e564c74f1, null, ****, 102400, RemotingConnectionImpl [ID=b77063c9-64aa-11f1-987d-849e564c74f1, clientID=null, nodeID=b5236684-64aa-11f1-987d-849e564c74f1, transportConnection=InVMConnection [serverID=0, id=b77063c9-64aa-11f1-987d-849e564c74f1]], true, true, false, false, null, org.apache.activemq.artemis.core.protocol.core.impl.CoreSessionCallback@189f6e9a, true, {}]
+2026-06-10 14:31:06.910 [Thread-2 (ActiveMQ-server-org.apache.activemq.artemis.core.server.impl.ActiveMQServerImpl$6@57fd3b57)] INFO  org.apache.activemq.audit.message - AMQ601501: User anonymous@invm:0 is consuming a message from order.created: Reference[103]:RELIABLE:CoreMessage[messageID=103, durable=true, userID=ea9de431-64aa-11f1-987d-849e564c74f1, priority=4, timestamp=Wed Jun 10 14:31:06 IST 2026, expiration=0, durable=true, address=order.created, size=567, properties=TypedProperties[__AMQ_CID=b77f30db-64aa-11f1-987d-849e564c74f1, _type=io.ordersphere.order.messaging.OrderCreatedEvent, _AMQ_ROUTING_TYPE=1]]@548778111
+2026-06-10 14:31:06.910 [Thread-1 (ActiveMQ-server-org.apache.activemq.artemis.core.server.impl.ActiveMQServerImpl$6@57fd3b57)] INFO  org.apache.activemq.audit.message - AMQ601500: User anonymous@invm:0 sent a message CoreMessage[messageID=103, durable=true, userID=ea9de431-64aa-11f1-987d-849e564c74f1, priority=4, timestamp=Wed Jun 10 14:31:06 IST 2026, expiration=0, durable=true, address=order.created, size=567, properties=TypedProperties[__AMQ_CID=b77f30db-64aa-11f1-987d-849e564c74f1, _type=io.ordersphere.order.messaging.OrderCreatedEvent, _AMQ_ROUTING_TYPE=1]]@548778111, context: RoutingContextImpl(Address=order.created, routingType=ANYCAST, PreviousAddress=order.created previousRoute:ANYCAST, reusable=true, version=-2147483645)
+..................................................
+***** durable queues order.created:
+- queueID=12 address:order.created name:order.created filter:null
+***** non durable for order.created:
+..................................................
+, transaction: null
+2026-06-10 14:31:06.935 [Thread-2 (ActiveMQ-server-org.apache.activemq.artemis.core.server.impl.ActiveMQServerImpl$6@57fd3b57)] INFO  org.apache.activemq.audit.base - AMQ601265: User anonymous@invm:0 is creating a core consumer on target resource ServerSessionImpl() with parameters: [0, order.created, null, 0, false, true, null]
+2026-06-10 14:31:06.935 [Thread-0 (ActiveMQ-server-org.apache.activemq.artemis.core.server.impl.ActiveMQServerImpl$6@57fd3b57)] INFO  org.apache.activemq.audit.message - AMQ601759: User anonymous@invm:0 added acknowledgement of a message from order.created: CoreMessage[messageID=103, durable=true, userID=ea9de431-64aa-11f1-987d-849e564c74f1, priority=4, timestamp=Wed Jun 10 14:31:06 IST 2026, expiration=0, durable=true, address=order.created, size=567, properties=TypedProperties[__AMQ_CID=b77f30db-64aa-11f1-987d-849e564c74f1, _type=io.ordersphere.order.messaging.OrderCreatedEvent, _AMQ_ROUTING_TYPE=1]]@548778111 to transaction: TransactionImpl [xid=null, txID=104, xid=null, state=ACTIVE, createTime=1781082066912(Wed Jun 10 14:31:06 IST 2026), timeoutSeconds=-1, nr operations = 1]@714aa466
+2026-06-10 14:31:06.947 [Thread-0 (ActiveMQ-server-org.apache.activemq.artemis.core.server.impl.ActiveMQServerImpl$6@57fd3b57)] INFO  org.apache.activemq.audit.message - AMQ601502: User anonymous@invm:0 acknowledged message from order.created: CoreMessage[messageID=103, durable=true, userID=ea9de431-64aa-11f1-987d-849e564c74f1, priority=4, timestamp=Wed Jun 10 14:31:06 IST 2026, expiration=0, durable=true, address=order.created, size=567, properties=TypedProperties[__AMQ_CID=b77f30db-64aa-11f1-987d-849e564c74f1, _type=io.ordersphere.order.messaging.OrderCreatedEvent, _AMQ_ROUTING_TYPE=1]]@548778111, transaction: TransactionImpl [xid=null, txID=104, xid=null, state=COMMITTED, createTime=1781082066912(Wed Jun 10 14:31:06 IST 2026), timeoutSeconds=-1, nr operations = 0]@714aa466
+2026-06-10 14:31:06.959 [org.springframework.jms.JmsListenerEndpointContainer#0-1] INFO  i.o.o.messaging.OrderEventConsumer - [OrderService] Order #1 - Consumed event from ActiveMQ. Triggering Camunda process...
+2026-06-10 14:31:07.280 [org.springframework.jms.JmsListenerEndpointContainer#0-1] INFO  i.o.o.messaging.OrderEventConsumer - [OrderService] Order #1 - Camunda Workflow started. Instance ID: eaba93fd-64aa-11f1-892e-00deabca1e62
+2026-06-10 14:31:07.396 [camundaTaskExecutor-1] INFO  i.o.order.workflow.PaymentDelegate - [PaymentService] Order #1 - Processing Payment...
+2026-06-10 14:31:11.282 [camundaTaskExecutor-1] INFO  i.o.order.workflow.PaymentDelegate - [PaymentService] Order #1 - Payment SUCCESS
+2026-06-10 14:31:11.362 [camundaTaskExecutor-1] INFO  i.o.order.workflow.KitchenDelegate - [KitchenService] Order #1 - Kitchen ticket created, preparing food...
+2026-06-10 14:31:18.213 [camundaTaskExecutor-1] INFO  i.o.order.workflow.KitchenDelegate - [KitchenService] Order #1 - Food READY (status: READY)
+2026-06-10 14:31:18.244 [camundaTaskExecutor-1] INFO  i.o.order.workflow.DeliveryDelegate - [DeliveryService] Order #1 - Assigning courier...
+2026-06-10 14:31:24.184 [camundaTaskExecutor-1] INFO  i.o.order.workflow.DeliveryDelegate - [DeliveryService] Order #1 - Driver Rahul K. assigned. DELIVERED
+2026-06-10 14:31:24.194 [camundaTaskExecutor-1] INFO  i.o.o.w.OrderStatusUpdateDelegate - [OrderService] Order #1 - Setting status to DELIVERED...
+2026-06-10 14:31:24.201 [camundaTaskExecutor-1] INFO  i.o.o.w.OrderStatusUpdateDelegate - [OrderService] Order #1 - Workflow COMPLETE
+2026-06-10 14:33:58.943 [http-nio-8080-exec-4] INFO  i.o.order.service.OrderService - [OrderService] Order #2 - Placed. Status: PLACED
+2026-06-10 14:33:58.943 [http-nio-8080-exec-4] INFO  i.o.o.messaging.OrderEventPublisher - [OrderService] Order #2 - Publishing event to 'order.created' queue
+2026-06-10 14:33:58.945 [Thread-2 (ActiveMQ-server-org.apache.activemq.artemis.core.server.impl.ActiveMQServerImpl$6@57fd3b57)] INFO  org.apache.activemq.audit.base - AMQ601267: User anonymous@invm:0 is creating a core session on target resource ActiveMQServerImpl::name=localhost with parameters: [512f3732-64ab-11f1-987d-849e564c74f1, null, ****, 102400, RemotingConnectionImpl [ID=b77063c9-64aa-11f1-987d-849e564c74f1, clientID=null, nodeID=b5236684-64aa-11f1-987d-849e564c74f1, transportConnection=InVMConnection [serverID=0, id=b77063c9-64aa-11f1-987d-849e564c74f1]], true, true, false, false, null, org.apache.activemq.artemis.core.protocol.core.impl.CoreSessionCallback@17224128, true, {}]
+2026-06-10 14:33:58.950 [Thread-1 (ActiveMQ-server-org.apache.activemq.artemis.core.server.impl.ActiveMQServerImpl$6@57fd3b57)] INFO  org.apache.activemq.audit.message - AMQ601500: User anonymous@invm:0 sent a message CoreMessage[messageID=449, durable=true, userID=513048a4-64ab-11f1-987d-849e564c74f1, priority=4, timestamp=Wed Jun 10 14:33:58 IST 2026, expiration=0, durable=true, address=order.created, size=683, properties=TypedProperties[__AMQ_CID=b77f30db-64aa-11f1-987d-849e564c74f1, _type=io.ordersphere.order.messaging.OrderCreatedEvent, _AMQ_ROUTING_TYPE=1]]@809878813, context: RoutingContextImpl(Address=order.created, routingType=ANYCAST, PreviousAddress=order.created previousRoute:ANYCAST, reusable=true, version=-2147483645)
+..................................................
+***** durable queues order.created:
+- queueID=12 address:order.created name:order.created filter:null
+***** non durable for order.created:
+..................................................
+, transaction: null
+2026-06-10 14:33:58.950 [Thread-2 (ActiveMQ-server-org.apache.activemq.artemis.core.server.impl.ActiveMQServerImpl$6@57fd3b57)] INFO  org.apache.activemq.audit.message - AMQ601501: User anonymous@invm:0 is consuming a message from order.created: Reference[449]:RELIABLE:CoreMessage[messageID=449, durable=true, userID=513048a4-64ab-11f1-987d-849e564c74f1, priority=4, timestamp=Wed Jun 10 14:33:58 IST 2026, expiration=0, durable=true, address=order.created, size=683, properties=TypedProperties[__AMQ_CID=b77f30db-64aa-11f1-987d-849e564c74f1, _type=io.ordersphere.order.messaging.OrderCreatedEvent, _AMQ_ROUTING_TYPE=1]]@809878813
+2026-06-10 14:33:58.950 [Thread-0 (ActiveMQ-server-org.apache.activemq.artemis.core.server.impl.ActiveMQServerImpl$6@57fd3b57)] INFO  org.apache.activemq.audit.message - AMQ601759: User anonymous@invm:0 added acknowledgement of a message from order.created: CoreMessage[messageID=449, durable=true, userID=513048a4-64ab-11f1-987d-849e564c74f1, priority=4, timestamp=Wed Jun 10 14:33:58 IST 2026, expiration=0, durable=true, address=order.created, size=683, properties=TypedProperties[__AMQ_CID=b77f30db-64aa-11f1-987d-849e564c74f1, _type=io.ordersphere.order.messaging.OrderCreatedEvent, _AMQ_ROUTING_TYPE=1]]@809878813 to transaction: TransactionImpl [xid=null, txID=450, xid=null, state=ACTIVE, createTime=1781082238950(Wed Jun 10 14:33:58 IST 2026), timeoutSeconds=-1, nr operations = 1]@29c01afb
+2026-06-10 14:33:58.953 [org.springframework.jms.JmsListenerEndpointContainer#0-1] INFO  i.o.o.messaging.OrderEventConsumer - [OrderService] Order #2 - Consumed event from ActiveMQ. Triggering Camunda process...
+2026-06-10 14:33:58.953 [Thread-0 (ActiveMQ-server-org.apache.activemq.artemis.core.server.impl.ActiveMQServerImpl$6@57fd3b57)] INFO  org.apache.activemq.audit.message - AMQ601502: User anonymous@invm:0 acknowledged message from order.created: CoreMessage[messageID=449, durable=true, userID=513048a4-64ab-11f1-987d-849e564c74f1, priority=4, timestamp=Wed Jun 10 14:33:58 IST 2026, expiration=0, durable=true, address=order.created, size=683, properties=TypedProperties[__AMQ_CID=b77f30db-64aa-11f1-987d-849e564c74f1, _type=io.ordersphere.order.messaging.OrderCreatedEvent, _AMQ_ROUTING_TYPE=1]]@809878813, transaction: TransactionImpl [xid=null, txID=450, xid=null, state=COMMITTED, createTime=1781082238950(Wed Jun 10 14:33:58 IST 2026), timeoutSeconds=-1, nr operations = 0]@29c01afb
+2026-06-10 14:33:58.975 [org.springframework.jms.JmsListenerEndpointContainer#0-1] INFO  i.o.o.messaging.OrderEventConsumer - [OrderService] Order #2 - Camunda Workflow started. Instance ID: 51315a41-64ab-11f1-892e-00deabca1e62
+2026-06-10 14:33:58.994 [camundaTaskExecutor-2] INFO  i.o.order.workflow.PaymentDelegate - [PaymentService] Order #2 - Processing Payment...
+2026-06-10 14:34:02.017 [camundaTaskExecutor-2] WARN  i.o.order.workflow.PaymentDelegate - [PaymentService] Order #2 - Payment FAILED
+2026-06-10 14:34:02.020 [camundaTaskExecutor-2] INFO  i.o.o.w.OrderStatusUpdateDelegate - [OrderService] Order #2 - Setting status to CANCELLED...
+2026-06-10 14:34:02.020 [camundaTaskExecutor-2] WARN  i.o.o.w.OrderStatusUpdateDelegate - [OrderService] Order #2 - Workflow CANCELLED
+2026-06-10 15:07:42.983 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=2m37s154ms432µs500ns).
+2026-06-10 15:47:23.034 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=39m40s52ms619µs400ns).

@@ -1,0 +1,9 @@
+io\ordersphere\kitchen\domain\KitchenTicket$KitchenTicketBuilder.class
+io\ordersphere\kitchen\controller\KitchenController.class
+io\ordersphere\kitchen\dto\KitchenResponse.class
+io\ordersphere\kitchen\domain\KitchenTicket.class
+io\ordersphere\kitchen\KitchenServiceApplication.class
+io\ordersphere\kitchen\dto\KitchenResponse$KitchenResponseBuilder.class
+io\ordersphere\kitchen\repository\KitchenTicketRepository.class
+io\ordersphere\kitchen\dto\KitchenRequest.class
+io\ordersphere\kitchen\service\KitchenService.class

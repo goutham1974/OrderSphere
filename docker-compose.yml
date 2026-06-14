@@ -1,0 +1,145 @@
+version: "3.9"
+services:
+  # ── Infrastructure ──────────────────────────────────────────────────────────
+  mysql:
+    image: mysql:8.0
+    container_name: ordersphere-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: ordersphere
+      MYSQL_USER: ordersphere
+      MYSQL_PASSWORD: ordersphere123
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  activemq:
+    image: apache/activemq-classic:5.18.3
+    container_name: ordersphere-activemq
+    ports:
+      - "61616:61616"   # JMS Broker
+      - "8161:8161"     # Web Console
+    environment:
+      ACTIVEMQ_ADMIN_LOGIN: admin
+      ACTIVEMQ_ADMIN_PASSWORD: admin
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8161/admin"]
+      interval: 15s
+      retries: 5
+
+  # ── Service Registry (start first — all services depend on it) ──────────────
+  discovery-service:
+    build: ./backend/discovery-service
+    container_name: ordersphere-discovery
+    ports:
+      - "8761:8761"     # Eureka Dashboard at http://localhost:8761
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8761/actuator/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  # ── Satellite Microservices ─────────────────────────────────────────────────
+  payment-service:
+    build: ./backend/payment-service
+    container_name: ordersphere-payment
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/ordersphere
+      DB_USER: ordersphere
+      DB_PASSWORD: ordersphere123
+      EUREKA_URL: http://discovery-service:8761/eureka/
+    depends_on:
+      mysql:
+        condition: service_healthy
+      discovery-service:
+        condition: service_healthy
+
+  kitchen-service:
+    build: ./backend/kitchen-service
+    container_name: ordersphere-kitchen
+    ports:
+      - "8082:8082"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/ordersphere
+      DB_USER: ordersphere
+      DB_PASSWORD: ordersphere123
+      EUREKA_URL: http://discovery-service:8761/eureka/
+    depends_on:
+      mysql:
+        condition: service_healthy
+      discovery-service:
+        condition: service_healthy
+
+  delivery-service:
+    build: ./backend/delivery-service
+    container_name: ordersphere-delivery
+    ports:
+      - "8083:8083"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/ordersphere
+      DB_USER: ordersphere
+      DB_PASSWORD: ordersphere123
+      EUREKA_URL: http://discovery-service:8761/eureka/
+    depends_on:
+      mysql:
+        condition: service_healthy
+      discovery-service:
+        condition: service_healthy
+
+  order-service:
+    build: ./backend/order-service
+    container_name: ordersphere-order
+    ports:
+      - "8080:8080"
+    environment:
+      PAYMENT_SERVICE_URL: http://payment-service:8081
+      KITCHEN_SERVICE_URL: http://kitchen-service:8082
+      DELIVERY_SERVICE_URL: http://delivery-service:8083
+      EUREKA_URL: http://discovery-service:8761/eureka/
+    depends_on:
+      mysql:
+        condition: service_healthy
+      activemq:
+        condition: service_healthy
+      discovery-service:
+        condition: service_healthy
+      payment-service:
+        condition: service_started
+      kitchen-service:
+        condition: service_started
+      delivery-service:
+        condition: service_started
+
+  # ── API Gateway (single entry point for frontend) ───────────────────────────
+  gateway-service:
+    build: ./backend/gateway-service
+    container_name: ordersphere-gateway
+    ports:
+      - "8090:8090"     # Frontend talks to this port only
+    environment:
+      EUREKA_URL: http://discovery-service:8761/eureka/
+    depends_on:
+      discovery-service:
+        condition: service_healthy
+      order-service:
+        condition: service_started
+
+  # ── Frontend ────────────────────────────────────────────────────────────────
+  frontend:
+    build: ./frontend
+    container_name: ordersphere-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - gateway-service
+
+volumes:
+  mysql_data:
